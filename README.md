@@ -20,7 +20,18 @@ pipx install https://github.com/huseyininnc/ai-vault/releases/download/v0.1.0/ai
 # or: uv tool install <the same URL>
 ```
 
-Then:
+On Linux, one command sets up the rest:
+
+```bash
+aivault install
+```
+
+It starts the vault in the background now and at every login, adds AI Vault to the application menu, and makes your
+browsers accept the local certificate. Click the menu entry, or pin it to your taskbar, to open the page in your default
+browser. The vault starts locked, so unlock it once after a restart. Run `install` again after an upgrade.
+`aivault uninstall` undoes all of this and keeps your vault.
+
+On macOS and Windows, or to run it by hand:
 
 ```bash
 aivault trust    # once: your browser accepts the local certificate
@@ -28,7 +39,7 @@ aivault serve
 ```
 
 Restart the browser after `trust`, open https://localhost:7443 and create the master password. `aivault trust --remove`
-undoes the browser change. On Linux, `trust` needs `certutil` (package `libnss3-tools` on Debian and Ubuntu).
+undoes the browser change. On Linux, `install` and `trust` need `certutil` (package `libnss3-tools` on Debian and Ubuntu).
 
 On the web page:
 

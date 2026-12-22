@@ -3,7 +3,7 @@ import os
 import sqlite3
 from pathlib import Path
 
-from . import tls
+from . import desktop, tls
 from .platforms import data_dir, loopback_sockets, notify, protect_memory
 
 PORT = 7443
@@ -42,6 +42,21 @@ def trust(args) -> None:
     print("Restart the browser to apply.")
 
 
+def install(args) -> None:
+    desktop.require_linux()
+    if not args.no_trust:
+        trust(argparse.Namespace(remove=False))
+    print("Installed:", *desktop.install(WEB), sep="\n  ")
+    print("AI Vault is running and starts when you log in. Open it from the application menu.")
+
+
+def uninstall(args) -> None:
+    removed = desktop.uninstall()
+    trust(argparse.Namespace(remove=True))
+    print("Removed:", *removed, sep="\n  ")
+    print(f"Your vault is still in {data_dir()}")
+
+
 def backup(args) -> None:
     source = data_dir() / "vault.db"
     if not source.exists():
@@ -73,6 +88,16 @@ def main() -> None:
     p = commands.add_parser("trust", help="make Chrome and Firefox accept the local certificate")
     p.add_argument("--remove", action="store_true", help="undo it")
     p.set_defaults(run=trust)
+
+    p = commands.add_parser("install", help="add AI Vault to the menu and start it at login (Linux)")
+    p.add_argument("--no-trust", action="store_true", help="leave the browser certificate stores alone")
+    p.set_defaults(run=install)
+
+    p = commands.add_parser("uninstall", help="undo install; the vault itself is kept")
+    p.set_defaults(run=uninstall)
+
+    p = commands.add_parser("open", help="open AI Vault in your default browser")
+    p.set_defaults(run=lambda args: desktop.open_page(PORT))
 
     p = commands.add_parser("mcp", help="MCP server for one agent (stdio, needs AIVAULT_TOKEN)")
     p.set_defaults(run=mcp)
