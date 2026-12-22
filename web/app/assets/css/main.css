@@ -1,0 +1,29 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@theme static {
+  --font-sans: 'Archivo', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --color-safe-50: #eff6f2;
+  --color-safe-100: #d9e9e0;
+  --color-safe-200: #b5d4c4;
+  --color-safe-300: #86b8a0;
+  --color-safe-400: #56977b;
+  --color-safe-500: #357a5f;
+  --color-safe-600: #25624b;
+  --color-safe-700: #1c4f3d;
+  --color-safe-800: #173f32;
+  --color-safe-900: #13342a;
+  --color-safe-950: #091d17;
+}
+
+:root {
+  --ui-radius: 0.2rem;
+  --ui-primary: var(--ui-color-primary-700);
+  --ui-warning: var(--ui-color-warning-700);
+}
+
+.dark {
+  --ui-primary: var(--ui-color-primary-300);
+}
