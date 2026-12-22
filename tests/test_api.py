@@ -44,6 +44,9 @@ def test_idle_session_ends_but_vault_stays_open(api, monkeypatch):
 
 def test_background_polling_does_not_extend_session(api):
     active = api.app.state.sessions.active
+    # An older timestamp, because the Windows clock may not move between two requests.
+    for digest in active:
+        active[digest] -= 60
     before = dict(active)
     api("GET", "/api/items", headers={"X-Background": "1"})
     assert active == before
@@ -52,7 +55,7 @@ def test_background_polling_does_not_extend_session(api):
 
 
 def test_auto_lock(api):
-    api.app.state.sessions.auto_lock = 0
+    api.app.state.sessions.unlocked_at -= 13 * 3600
     api("GET", "/api/items", status=401)
     assert not api("GET", "/api/status")["unlocked"]
 
